@@ -1,0 +1,524 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Ant Design Razor</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <link href="_content/AntDesign/css/ant-design-blazor.css" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <div class="ant-layout" style="min-height: 100vh;">
+        
+        <aside class="ant-layout-sider" id="main-sidebar" style="background: white; position: fixed; height: 100vh; left: 0; top: 0; z-index: 100; width: 250px; transition: width 0.3s; border-right: 1px solid #f0f0f0; box-shadow: 2px 0 8px rgba(0, 0, 0, 0.05);">
+            <div class="ant-layout-sider-children">
+                <div style="height: 64px; padding: 16px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; justify-content: space-between;">
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <div style="width: 32px; height: 32px; background: linear-gradient(135deg, #1890ff 0%, #36cfc9 100%); border-radius: 6px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 14px;">
+                            FL
+                        </div>
+                        <div style="display: flex; flex-direction: column; transition: opacity 0.3s;" id="logo-text">
+                            <span style="color: #262626; font-weight: 600; font-size: 16px; line-height: 1.2;">Production Line</span>
+                            <span style="color: rgba(0, 0, 0, 0.65); font-size: 12px; line-height: 1;">Shiawase</span>
+                        </div>
+                    </div>
+                </div>
+
+                <nav style="padding: 16px 0; flex: 1; overflow-y: auto;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin: 0;">
+                            <a href="/Index" class="sidebar-link active" style="display: flex; align-items: center; padding: 12px 16px; color: #1890ff; text-decoration: none; transition: all 0.3s; background: #e6f7ff; border-right: 3px solid #1890ff;">
+                                <i class="fas fa-chart-line" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">Dashboard</span>
+                            </a>
+                        </li>
+                        <li style="margin: 0;">
+                            <a href="/Search" class="sidebar-link" style="display: flex; align-items: center; padding: 12px 16px; color: rgba(0, 0, 0, 0.85); text-decoration: none; transition: all 0.3s;">
+                                <i class="fas fa-binoculars" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">Search</span>
+                            </a>
+                        </li>
+                        <li style="margin: 0;">
+                            <a href="/OrderIndex" class="sidebar-link" style="display: flex; align-items: center; padding: 12px 16px; color: rgba(0, 0, 0, 0.85); text-decoration: none; transition: all 0.3s;">
+                                <i class="fas fa-receipt" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">Orders</span>
+                            </a>
+                        </li>
+                        <li style="margin: 0;">
+                            <a href="/Quotation" class="sidebar-link" style="display: flex; align-items: center; padding: 12px 16px; color: rgba(0, 0, 0, 0.85); text-decoration: none; transition: all 0.3s;">
+                                <i class="fas fa-file-alt" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">Underwriting</span>
+                            </a>
+                        </li>
+						<li style="margin: 0;">
+                            <a href="/Report" class="sidebar-link" style="display: flex; align-items: center; padding: 12px 16px; color: rgba(0, 0, 0, 0.85); text-decoration: none; transition: all 0.3s;">
+                                <i class="fas fa-chart-bar" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">Report</span>
+                            </a>
+                        </li>
+						<li style="margin: 0;">
+                            <a href="/SystemAdmin" class="sidebar-link" style="display: flex; align-items: center; padding: 12px 16px; color: rgba(0, 0, 0, 0.85); text-decoration: none; transition: all 0.3s;">
+                                <i class="fas fa-cog" style="width: 20px; text-align: center;"></i>
+                                <span class="link-text" style="margin-left: 12px;">System Admin</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+
+        <div class="ant-layout" id="main-content" style="margin-left: 250px; transition: margin-left 0.3s;">
+            
+            <header class="ant-layout-header" style="background: white; padding: 0 24px; height: 64px; line-height: 64px; box-shadow: 0 1px 4px rgba(0, 21, 41, 0.08); position: sticky; top: 0; z-index: 10;">
+                <div style="display: flex; align-items: center; justify-content: space-between; width: 100%;">
+                    
+                    <div style="display: flex; align-items: center; gap: 16px;">
+                        
+                        <button id="sidebar-toggle" class="burger-btn" style="background: none; border: none; cursor: pointer; padding: 8px; font-size: 18px; line-height: 1; color: rgba(0, 0, 0, 0.65);">
+                            <i class="fas fa-outdent" id="toggle-icon"></i> 
+                        </button>
+                        
+                        <nav style="font-size: 14px; display: flex; align-items: center;">
+                            <span style="color: rgba(0, 0, 0, 0.45);">
+                                <i class="fas fa-home" style="margin-right: 4px;"></i>
+                                Home
+                            </span>
+                            <span style="margin: 0 8px; color: rgba(0, 0, 0, 0.45);">/</span>
+                            <span style="color: rgba(0, 0, 0, 0.85); font-weight: 500;">@ViewData["Title"]</span>
+                        </nav>
+                    </div>
+                    
+					<div style="display: flex; align-items: center; gap: 16px; position: relative;">
+    <!-- Notification Dropdown -->
+    <div class="notification-dropdown" style="position: relative;">
+        <button class="header-icon-btn notification-btn" title="Notifications" 
+                onclick="toggleNotificationDropdown(event)"
+                style="background: none; border: none; cursor: pointer; 
+                       color: rgba(0, 0, 0, 0.65); padding: 8px; position: relative;
+                       width: 40px; height: 40px; display: flex; align-items: center; 
+                       justify-content: center; border-radius: 4px; transition: background-color 0.3s;">
+            <i class="fas fa-bell" style="font-size: 18px;"></i>
+            <span class="badge" style="position: absolute; top: 4px; right: 4px; 
+                   background: #ff4d4f; color: white; border-radius: 50%; 
+                   min-width: 16px; height: 16px; font-size: 10px; font-weight: 600;
+                   display: flex; align-items: center; justify-content: center;
+                   line-height: 1 !important; padding: 0 2px;">5</span>
+        </button>
+        
+        <!-- Notification Submenu -->
+        <div class="notification-submenu" id="notificationSubmenu" 
+             style="position: absolute; top: 100%; right: 0; width: 360px; 
+                    background: white; border-radius: 8px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.12), 
+                    0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05); 
+                    z-index: 1050; margin-top: 8px; display: none; overflow: hidden;">
+            
+            <!-- Submenu Header -->
+            <div style="display: flex; justify-content: space-between; align-items: center; 
+                        padding: 10px 16px; border-bottom: 1px solid #f0f0f0;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 500; color: #262626; line-height: 1.2 !important;">Notifications</h3>
+                <button onclick="markAllAsRead()" 
+                        style="background: none; border: none; color: #1890ff; 
+                               cursor: pointer; font-size: 14px; padding: 0; line-height: 1.2 !important;">
+                    Mark all as read
+                </button>
+            </div>
+            
+            <!-- Notification Items -->
+            <div style="max-height: 400px; overflow-y: auto;">
+                <!-- Notification 1 -->
+                <div class="notification-item unread" onclick="markAsRead(this)" 
+                     style="display: flex; align-items: flex-start; padding: 8px 16px; 
+                            cursor: pointer; border-bottom: 1px solid #f0f0f0; 
+                            background: #f8fbff;">
+                    <div style="margin-right: 10px; color: #1890ff; font-size: 8px; line-height: 1 !important;">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #262626; line-height: 1.2 !important; margin-bottom: 1px;">
+                            New Quotation Received
+                        </div>
+                        <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">
+                            5 minutes ago
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification 2 -->
+                <div class="notification-item unread" onclick="markAsRead(this)" 
+                     style="display: flex; align-items: flex-start; padding: 8px 16px; 
+                            cursor: pointer; border-bottom: 1px solid #f0f0f0; 
+                            background: #f8fbff;">
+                    <div style="margin-right: 10px; color: #1890ff; font-size: 8px; line-height: 1 !important;">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #262626; line-height: 1.2 !important; margin-bottom: 1px;">
+                            Order Shipped
+                        </div>
+                        <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">
+                            1 hour ago
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification 3 -->
+                <div class="notification-item unread" onclick="markAsRead(this)" 
+                     style="display: flex; align-items: flex-start; padding: 8px 16px; 
+                            cursor: pointer; border-bottom: 1px solid #f0f0f0; 
+                            background: #f8fbff;">
+                    <div style="margin-right: 10px; color: #1890ff; font-size: 8px; line-height: 1 !important;">
+                        <i class="fas fa-user-check"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #262626; line-height: 1.2 !important; margin-bottom: 1px;">
+                            New User Registration
+                        </div>
+                        <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">
+                            2 hours ago
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification 4 -->
+                <div class="notification-item" onclick="markAsRead(this)" 
+                     style="display: flex; align-items: flex-start; padding: 8px 16px; 
+                            cursor: pointer; border-bottom: 1px solid #f0f0f0;">
+                    <div style="margin-right: 10px; color: #8c8c8c; font-size: 8px; line-height: 1 !important;">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #262626; line-height: 1.2 !important; margin-bottom: 1px;">
+                            System Alert
+                        </div>
+                        <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">
+                            5 hours ago
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Notification 5 -->
+                <div class="notification-item" onclick="markAsRead(this)" 
+                     style="display: flex; align-items: flex-start; padding: 8px 16px; 
+                            cursor: pointer; border-bottom: 1px solid #f0f0f0;">
+                    <div style="margin-right: 10px; color: #8c8c8c; font-size: 8px; line-height: 1 !important;">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 500; color: #262626; line-height: 1.2 !important; margin-bottom: 1px;">
+                            Daily Report Generated
+                        </div>
+                        <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">
+                            1 day ago
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submenu Footer -->
+            <div style="padding: 8px 16px; text-align: center; border-top: 1px solid #f0f0f0;">
+                <a href="#" style="color: #1890ff; text-decoration: none; font-size: 12px; line-height: 1 !important;">
+                    View all notifications
+                </a>
+            </div>
+        </div>
+    </div> <!-- Closing div for notification-dropdown -->
+    
+    <!-- User Dropdown -->
+    <div class="user-dropdown" style="position: relative;">
+        <button class="user-menu-btn" onclick="toggleUserDropdown(event)" 
+                style="background: none; border: none; padding: 4px 8px; border-radius: 4px; 
+                       display: flex; align-items: center; gap: 8px; cursor: pointer; 
+                       color: rgba(0, 0, 0, 0.85); transition: background-color 0.3s;">
+            <span style="width: 28px; height: 28px; background: #1890ff; color: white; 
+                        border-radius: 50%; display: flex; align-items: center; 
+                        justify-content: center; font-weight: 600; font-size: 12px; flex-shrink: 0; line-height: 1 !important;">
+                A
+            </span>
+            <div style="text-align: left; display: flex; flex-direction: column; justify-content: center;">
+                <div style="font-size: 12px; font-weight: 500; line-height: 1.2 !important;">Anton</div>
+                <div style="font-size: 10px; color: rgba(0, 0, 0, 0.45); line-height: 1 !important;">Administrator</div>
+            </div>
+            <i class="fas fa-chevron-down" style="font-size: 10px; margin-left: 4px;"></i>
+        </button>
+        
+        <!-- User Submenu -->
+        <div class="user-submenu" id="userSubmenu" 
+             style="position: absolute; top: 100%; right: 0; width: 160px; 
+                    background: white; border-radius: 6px; box-shadow: 0 3px 6px -4px rgba(0,0,0,.12), 
+                    0 6px 16px 0 rgba(0,0,0,.08), 0 9px 28px 8px rgba(0,0,0,.05); 
+                    z-index: 1050; margin-top: 6px; display: none; overflow: hidden;">
+            
+            <!-- User Info -->
+            <div style="padding: 10px 12px; border-bottom: 1px solid #f0f0f0;">
+                <div style="font-weight: 500; color: #262626; margin-bottom: 1px; font-size: 12px; line-height: 1.2 !important;">Anton</div>
+                <div style="font-size: 10px; color: #8c8c8c; line-height: 1 !important;">anton@factoryline.com</div>
+            </div>
+            
+            <!-- Menu Items -->
+            <a href="/Profile" class="submenu-item" 
+               style="display: flex; align-items: center; padding: 6px 10px; 
+                      gap: 8px; color: #262626; text-decoration: none; 
+                      transition: all 0.3s; font-size: 12px; line-height: 1.2 !important;">
+                <i class="fas fa-user" style="font-size: 11px; width: 11px;"></i>
+                <span>My Profile</span>
+            </a>
+            
+            <a href="/Settings" class="submenu-item" 
+               style="display: flex; align-items: center; padding: 6px 10px; 
+                      gap: 8px; color: #262626; text-decoration: none; 
+                      transition: all 0.3s; font-size: 12px; line-height: 1.2 !important;">
+                <i class="fas fa-cog" style="font-size: 11px; width: 11px;"></i>
+                <span>Settings</span>
+            </a>
+            
+            <a href="/Help" class="submenu-item" 
+               style="display: flex; align-items: center; padding: 6px 10px; 
+                      gap: 8px; color: #262626; text-decoration: none; 
+                      transition: all 0.3s; font-size: 12px; line-height: 1.2 !important;">
+                <i class="fas fa-question-circle" style="font-size: 11px; width: 11px;"></i>
+                <span>Help & Support</span>
+            </a>
+            
+            <div style="height: 1px; background: #f0f0f0; margin: 2px 0;"></div>
+            
+            <a href="/Logout" class="submenu-item" 
+               style="display: flex; align-items: center; padding: 6px 10px; 
+                      gap: 8px; color: #ff4d4f; text-decoration: none; 
+                      transition: all 0.3s; font-size: 12px; line-height: 1.2 !important;">
+                <i class="fas fa-sign-out-alt" style="font-size: 11px; width: 11px;"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </div>
+</div>
+                </div>
+            </header>
+
+            <main class="ant-layout-content" style="padding: 24px; min-height: calc(100vh - 64px - 70px); background: #f0f2f5;">              
+                
+                <div style="background: white; padding: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+                    @RenderBody()
+                </div>
+            </main>
+
+            <footer class="ant-layout-footer" style="background: white; padding: 16px 24px; text-align: center; border-top: 1px solid #f0f0f0;">
+                <div style="color: rgba(0, 0, 0, 0.45); font-size: 14px;">
+                    <i class="fas fa-code" style="margin-right: 8px;"></i>
+                    © @DateTime.Now.Year PT. AXA Indonesia. All rights reserved.                    
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <script src="_content/AntDesign/js/ant-design-blazor.js"></script>
+    
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    <script>
+        // Toggle sidebar
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('main-sidebar');
+            const mainContent = document.getElementById('main-content');
+            const logoText = document.getElementById('logo-text');
+            const toggleIcon = document.getElementById('toggle-icon');
+            
+            if (sidebar.style.width === '250px' || sidebar.style.width === '') {
+                sidebar.style.width = '80px';
+                mainContent.style.marginLeft = '80px';
+                logoText.style.opacity = '0';
+                logoText.style.visibility = 'hidden';
+                toggleIcon.className = 'fas fa-indent';
+            } else {
+                sidebar.style.width = '250px';
+                mainContent.style.marginLeft = '250px';
+                logoText.style.opacity = '1';
+                logoText.style.visibility = 'visible';
+                toggleIcon.className = 'fas fa-outdent';
+            }
+        });
+        
+        // Toggle notification dropdown
+        function toggleNotificationDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const notificationMenu = document.getElementById('notificationSubmenu');
+            const userMenu = document.getElementById('userSubmenu');
+            const isVisible = notificationMenu.style.display === 'block';
+            
+            // Close user menu if open
+            userMenu.style.display = 'none';
+            
+            if (isVisible) {
+                notificationMenu.style.display = 'none';
+            } else {
+                notificationMenu.style.display = 'block';
+                
+                // Position menu
+                const buttonRect = event.currentTarget.getBoundingClientRect();
+                notificationMenu.style.right = '0';
+                notificationMenu.style.top = '100%';
+                
+                // Check if menu goes off screen
+                const menuRect = notificationMenu.getBoundingClientRect();
+                if (menuRect.right > window.innerWidth) {
+                    notificationMenu.style.right = 'auto';
+                    notificationMenu.style.left = '0';
+                }
+            }
+        }
+        
+        // Toggle user dropdown
+        function toggleUserDropdown(event) {
+            event.preventDefault();
+            event.stopPropagation();
+            
+            const userMenu = document.getElementById('userSubmenu');
+            const notificationMenu = document.getElementById('notificationSubmenu');
+            const isVisible = userMenu.style.display === 'block';
+            
+            // Close notification menu if open
+            notificationMenu.style.display = 'none';
+            
+            if (isVisible) {
+                userMenu.style.display = 'none';
+            } else {
+                userMenu.style.display = 'block';
+                
+                // Position menu
+                const buttonRect = event.currentTarget.getBoundingClientRect();
+                userMenu.style.right = '0';
+                userMenu.style.top = '100%';
+                
+                // Check if menu goes off screen
+                const menuRect = userMenu.getBoundingClientRect();
+                if (menuRect.right > window.innerWidth) {
+                    userMenu.style.right = 'auto';
+                    userMenu.style.left = '0';
+                }
+            }
+        }
+        
+        // Mark notification as read
+        function markAsRead(element) {
+            element.classList.remove('unread');
+            element.style.background = 'white';
+            updateNotificationBadge();
+            event.stopPropagation();
+        }
+        
+        // Mark all notifications as read
+        function markAllAsRead() {
+            const unreadItems = document.querySelectorAll('.notification-item.unread');
+            unreadItems.forEach(item => {
+                item.classList.remove('unread');
+                item.style.background = 'white';
+            });
+            updateNotificationBadge(0);
+            event.stopPropagation();
+        }
+        
+        // Update notification badge
+        function updateNotificationBadge(count) {
+            const badge = document.querySelector('.notification-btn .badge');
+            if (typeof count === 'undefined') {
+                count = document.querySelectorAll('.notification-item.unread').length;
+            }
+            
+            if (count > 0) {
+                badge.textContent = count;
+                badge.style.display = 'flex';
+                
+                if (count > 9) {
+                    badge.style.minWidth = '18px';
+                    badge.style.height = '18px';
+                    badge.style.fontSize = '9px';
+                }
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        // Close dropdowns when clicking outside
+        document.addEventListener('click', function(event) {
+            const notificationDropdown = document.querySelector('.notification-dropdown');
+            const userDropdown = document.querySelector('.user-dropdown');
+            const notificationMenu = document.getElementById('notificationSubmenu');
+            const userMenu = document.getElementById('userSubmenu');
+            
+            if (!notificationDropdown.contains(event.target)) {
+                notificationMenu.style.display = 'none';
+            }
+            
+            if (!userDropdown.contains(event.target)) {
+                userMenu.style.display = 'none';
+            }
+        });
+        
+        // Close dropdowns on escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('notificationSubmenu').style.display = 'none';
+                document.getElementById('userSubmenu').style.display = 'none';
+            }
+        });
+        
+        // Add hover effects
+        document.addEventListener('DOMContentLoaded', function() {
+            // Update badge count
+            updateNotificationBadge();
+            
+            // Add hover effects to buttons
+            document.querySelectorAll('.notification-btn, .user-menu-btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f5f5f5';
+                });
+                btn.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                });
+            });
+            
+            // Add hover effects to sidebar links
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.backgroundColor = '#f5f5f5';
+                        this.style.color = '#1890ff';
+                    }
+                });
+                link.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('active')) {
+                        this.style.backgroundColor = '';
+                        this.style.color = 'rgba(0, 0, 0, 0.85)';
+                    }
+                });
+            });
+            
+            // Add hover effects to submenu items
+            document.querySelectorAll('.submenu-item, .notification-item').forEach(item => {
+                item.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f5f5f5';
+                });
+                item.addEventListener('mouseleave', function() {
+                    if (!this.classList.contains('unread')) {
+                        this.style.backgroundColor = '';
+                    }
+                });
+            });
+        });
+    </script>
+    
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

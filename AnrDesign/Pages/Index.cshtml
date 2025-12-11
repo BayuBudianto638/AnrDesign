@@ -1,0 +1,440 @@
+﻿@page "/"
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div style="background: white; padding: 16px 24px; margin-bottom: 24px; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div>
+            <h1 style="margin: 0; font-size: 20px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Dashboard</h1>
+            <div style="margin-top: 4px; color: rgba(0, 0, 0, 0.45); font-size: 14px;">
+                Welcome back, Anton! Here's what's happening with your factory today.
+            </div>
+        </div>
+        <div style="display: flex; gap: 8px;">
+            <button class="ant-btn ant-btn-default" style="padding: 6px 12px; font-size: 14px;">
+                <i class="fas fa-calendar" style="margin-right: 4px;"></i>
+                Last 30 Days
+            </button>
+            <button class="ant-btn ant-btn-primary" style="padding: 6px 12px; font-size: 14px;">
+                <i class="fas fa-download" style="margin-right: 4px;"></i>
+                Export Report
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Statistics Cards -->
+<div style="display: flex; flex-wrap: wrap; margin: 0 -12px;">
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 25%;">
+        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #1890ff;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="font-size: 14px; color: rgba(0, 0, 0, 0.45); margin-bottom: 4px;">Total Orders</div>
+                    <div style="font-size: 24px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">1,248</div>
+                    <div style="color: #52c41a; font-size: 12px;">
+                        <i class="fas fa-arrow-up"></i> 12.5% from last month
+                    </div>
+                </div>
+                <div style="width: 48px; height: 48px; background: #e6f7ff; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-shopping-cart" style="font-size: 20px; color: #1890ff;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 25%;">
+        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #52c41a;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="font-size: 14px; color: rgba(0, 0, 0, 0.45); margin-bottom: 4px;">Quotation</div>
+                    <div style="font-size: 24px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">45,230</div>
+                    <div style="color: #52c41a; font-size: 12px;">
+                        <i class="fas fa-arrow-up"></i> 8.2% from last month
+                    </div>
+                </div>
+                <div style="width: 48px; height: 48px; background: #f6ffed; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-arrow-up" style="font-size: 20px; color: #52c41a;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 25%;">
+        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #faad14;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="font-size: 14px; color: rgba(0, 0, 0, 0.45); margin-bottom: 4px;">New Customers</div>
+                    <div style="font-size: 24px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">3,562</div>
+                    <div style="color: #52c41a; font-size: 12px;">
+                        <i class="fas fa-arrow-up"></i> 5.3% from last month
+                    </div>
+                </div>
+                <div style="width: 48px; height: 48px; background: #fff7e6; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-users" style="font-size: 20px; color: #faad14;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 25%;">
+        <div style="background: white; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-left: 4px solid #f5222d;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <div style="font-size: 14px; color: rgba(0, 0, 0, 0.45); margin-bottom: 4px;">Pending Orders</div>
+                    <div style="font-size: 24px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">89</div>
+                    <div style="color: #ff4d4f; font-size: 12px;">
+                        <i class="fas fa-arrow-down"></i> 2.1% from last month
+                    </div>
+                </div>
+                <div style="width: 48px; height: 48px; background: #fff1f0; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                    <i class="fas fa-clock" style="font-size: 20px; color: #f5222d;"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 1 -->
+<div style="display: flex; flex-wrap: wrap; margin: 0 -12px;">
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 50%;">
+        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Orders Overview</h3>
+                <div style="display: flex; gap: 8px;">
+                    <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">Week</button>
+                    <button class="ant-btn ant-btn-primary ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">Month</button>
+                    <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">Year</button>
+                </div>
+            </div>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas id="revenueChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 50%;">
+        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Order Status</h3>
+                <div style="font-size: 12px; color: rgba(0, 0, 0, 0.45);">This Month</div>
+            </div>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas id="orderPieChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Charts Row 2 -->
+<div style="display: flex; flex-wrap: wrap; margin: 0 -12px;">
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 50%;">
+        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Agents Performance</h3>
+                <div style="font-size: 12px; color: rgba(0, 0, 0, 0.45);">Last 7 Days</div>
+            </div>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas id="productionChart"></canvas>
+            </div>
+        </div>
+    </div>
+    
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 50%;">
+        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Top Products by Sales</h3>
+                <div style="font-size: 12px; color: rgba(0, 0, 0, 0.45);">Current Quarter</div>
+            </div>
+            <div style="position: relative; height: 300px; width: 100%;">
+                <canvas id="productsChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Orders Table -->
+<div style="display: flex; flex-wrap: wrap; margin: 0 -12px;">
+    <div style="padding: 0 12px; margin-bottom: 24px; width: 100%;">
+        <div style="background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 style="margin: 0; font-size: 16px; font-weight: 600; color: rgba(0, 0, 0, 0.85);">Recent Orders</h3>
+                <a href="#" style="color: #1890ff; text-decoration: none; font-size: 14px;">
+                    View All <i class="fas fa-arrow-right" style="margin-left: 4px;"></i>
+                </a>
+            </div>
+            <div style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Order ID</th>
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Customer</th>
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Date</th>
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Amount</th>
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Status</th>
+                            <th style="text-align: left; padding: 12px; font-weight: 500; color: rgba(0, 0, 0, 0.85);">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">#ORD-001</td>
+                            <td style="padding: 12px;">John Smith</td>
+                            <td style="padding: 12px;">2024-01-15</td>
+                            <td style="padding: 12px; font-weight: 500;">$1,250.00</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #f6ffed; color: #52c41a; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    Completed
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">#ORD-002</td>
+                            <td style="padding: 12px;">Sarah Johnson</td>
+                            <td style="padding: 12px;">2024-01-14</td>
+                            <td style="padding: 12px; font-weight: 500;">$890.50</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #fff7e6; color: #faad14; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    Processing
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">#ORD-003</td>
+                            <td style="padding: 12px;">Mike Wilson</td>
+                            <td style="padding: 12px;">2024-01-13</td>
+                            <td style="padding: 12px; font-weight: 500;">$2,150.00</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #e6f7ff; color: #1890ff; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    Shipped
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr style="border-bottom: 1px solid #f0f0f0;">
+                            <td style="padding: 12px;">#ORD-004</td>
+                            <td style="padding: 12px;">Emma Davis</td>
+                            <td style="padding: 12px;">2024-01-12</td>
+                            <td style="padding: 12px; font-weight: 500;">$750.00</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #fff1f0; color: #f5222d; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    Pending
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;">#ORD-005</td>
+                            <td style="padding: 12px;">Robert Brown</td>
+                            <td style="padding: 12px;">2024-01-11</td>
+                            <td style="padding: 12px; font-weight: 500;">$1,850.00</td>
+                            <td style="padding: 12px;">
+                                <span style="background: #f6ffed; color: #52c41a; padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                                    Completed
+                                </span>
+                            </td>
+                            <td style="padding: 12px;">
+                                <button class="ant-btn ant-btn-default ant-btn-sm" style="padding: 4px 8px; font-size: 12px;">
+                                    View
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Revenue Line Chart
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        const revenueChart = new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                datasets: [{
+                    label: 'Orders',
+                    data: [32000, 28000, 35000, 42000, 38000, 45000, 48000, 52000, 49000, 55000, 60000, 65000],
+                    borderColor: '#1890ff',
+                    backgroundColor: 'rgba(24, 144, 255, 0.1)',
+                    borderWidth: 2,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Order Status Pie Chart
+        const orderPieCtx = document.getElementById('orderPieChart').getContext('2d');
+        const orderPieChart = new Chart(orderPieCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Completed', 'Processing', 'Approved', 'Pending', 'Rejected'],
+                datasets: [{
+                    data: [45, 25, 15, 10, 5],
+                    backgroundColor: [
+                        '#52c41a',
+                        '#faad14',
+                        '#1890ff',
+                        '#f5222d',
+                        '#8c8c8c'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom'
+                    }
+                }
+            }
+        });
+        
+        // Production Line Bar Chart
+        const productionCtx = document.getElementById('productionChart').getContext('2d');
+        const productionChart = new Chart(productionCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Approved', 'Process', 'Submit', 'Reject', 'Pending'],
+                datasets: [{
+                    label: 'Quotations',
+                    data: [1200, 1900, 1500, 2100, 1800],
+                    backgroundColor: [
+                        'rgba(24, 144, 255, 0.7)',
+                        'rgba(82, 196, 26, 0.7)',
+                        'rgba(250, 173, 20, 0.7)',
+                        'rgba(245, 34, 45, 0.7)',
+                        'rgba(114, 46, 209, 0.7)'
+                    ],
+                    borderColor: [
+                        '#1890ff',
+                        '#52c41a',
+                        '#faad14',
+                        '#f5222d',
+                        '#722ed1'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    },
+                    x: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Top Products Horizontal Bar Chart
+        const productsCtx = document.getElementById('productsChart').getContext('2d');
+        const productsChart = new Chart(productsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Product X', 'Product Y', 'Product Z', 'Product A', 'Product B'],
+                datasets: [{
+                    label: 'Sales ($)',
+                    data: [12500, 9800, 7500, 6200, 5100],
+                    backgroundColor: 'rgba(114, 46, 209, 0.7)',
+                    borderColor: '#722ed1',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        },
+                        ticks: {
+                            callback: function(value) {
+                                return '$' + value.toLocaleString();
+                            }
+                        }
+                    },
+                    y: {
+                        grid: {
+                            color: 'rgba(0, 0, 0, 0.05)'
+                        }
+                    }
+                }
+            }
+        });
+    });
+</script>
+}
